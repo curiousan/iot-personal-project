@@ -15,4 +15,5 @@ def read_sensors():
         humidity = None
 
     light = light_adc.read_u16()
+    light = (light * 100) // 65535
     return {"temperature": temp, "humidity": humidity, "light": light}
