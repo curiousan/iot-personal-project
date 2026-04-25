@@ -17,13 +17,13 @@ A **Smart Room Environment Monitor** that reads temperature, humidity, and a sim
 | Component | Wokwi Part | GPIO Pins | Purpose |
 |---|---|---|---|
 | Raspberry Pi Pico W | `board-pi-pico-w` | — | Microcontroller with WiFi |
-| DHT22 Sensor | `wokwi-dht22` | GP26 | Temperature & humidity |
-| Potentiometer | `wokwi-slide-potentiometer` *(to add)* | GP27 (ADC1) | Simulates ambient light sensor |
+| DHT22 Sensor | `wokwi-dht22` | GP26 | Temperature & humidity (click to adjust in sim) |
+| Potentiometer (Knob) | `wokwi-potentiometer` *(to add)* | GP27 (ADC1) | Simulates ambient light sensor |
 | SSD1306 OLED | `board-ssd1306` | GP14 (SDA) / GP15 (SCL) | Local display of readings |
 | LED — Green | `wokwi-led` (existing D1) | GP22 | Status: Comfortable |
 | LED — Yellow | `wokwi-led` (existing D2) | GP21 | Status: Warning |
 | LED — Red | `wokwi-led` (existing D3) | GP20 | Status: Alert |
-| Push Button (SW2) | `wokwi-pushbutton` (existing) | GP7 | Toggle display mode |
+| Push Button (SW2) | `wokwi-pushbutton` (existing) | GP7 | Toggle OLED: Temp/Humidity ↔ Light |
 
 > **Note:** The potentiometer is the only new component to add. Everything else already exists in the current `diagram.json`.
 
@@ -120,18 +120,22 @@ Node-RED runs locally on the PC and subscribes to the same MQTT topics.
 ## File Structure (Planned)
 
 ```
-├── main.py                 # Entry point: WiFi connect → sensor loop → MQTT publish
-├── config.py               # WiFi credentials, MQTT broker settings, thresholds
-├── sensors.py              # Read DHT22 and potentiometer, return dict
-├── display.py              # OLED rendering functions
-├── status.py               # Evaluate sensor data → comfort level + LED control
-├── mqtt_client.py          # MQTT connect, publish helper
-├── ssd1306.py              # OLED driver (existing)
-├── umqtt_simple.py         # MQTT library (existing)
-├── diagram.json            # Wokwi circuit (add potentiometer)
-├── wokwi.toml              # Wokwi config (existing)
-├── node-red-flow.json      # Exportable Node-RED flow for the dashboard
-└── README.md               # This file
+├── main.py                     # Entry point: WiFi connect → sensor loop → MQTT publish
+├── app/                        # Project modules
+│   ├── __init__.py
+│   ├── sensors.py              # Read DHT22 and potentiometer, return dict
+│   ├── display.py              # OLED rendering functions
+│   ├── status.py               # Evaluate sensor data → comfort level + LED control
+│   ├── config.py               # WiFi credentials, MQTT broker settings, thresholds
+│   └── mqtt_client.py          # MQTT connect, publish helper
+├── lib/                        # External libraries
+│   ├── dht.py                  # DHT sensor driver
+│   ├── ssd1306.py              # OLED display driver
+│   └── umqtt_simple.py         # MQTT client library
+├── diagram.json                # Wokwi circuit
+├── wokwi.toml                  # Wokwi config
+├── node-red-flow.json          # Exportable Node-RED flow for the dashboard
+└── README.md                   # This file
 ```
 
 ---
@@ -156,7 +160,7 @@ Node-RED runs locally on the PC and subscribes to the same MQTT topics.
 11. Export flow as `node-red-flow.json` for reproducibility
 
 ### Phase 4 — Polish & Demo
-12. Add button (SW2) to toggle OLED display modes (readings / status / IP address)
+12. Add button (SW2) to toggle OLED between Temp/Humidity view and Light view
 13. Test full end-to-end: Wokwi → MQTT broker → Node-RED dashboard
 14. Record or screenshot the demo
 
@@ -172,3 +176,6 @@ Node-RED runs locally on the PC and subscribes to the same MQTT topics.
 | `ssd1306.py` | OLED display driver (already in repo) |
 | Node-RED | Dashboard (local install via npm) |
 | HiveMQ public broker | Free MQTT broker (no signup needed) |
+
+## Running project in wokwi extension in vs code
+`` python -m mpremote connect port:rfc2217://localhost:4000 mount . exec "import main" ``

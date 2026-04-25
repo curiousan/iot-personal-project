@@ -7,5 +7,12 @@
         "~/.agents/skills": true,
         "~/.claude/skills": true,
         "~/.vscode/extensions/synapsevscode.synapse-1.23.0/copilot/skills": true
-    }
+    },
+    "python-envs.pythonProjects": [
+        {
+            "path": "app",
+            "envManager": "ms-python.python:venv",
+            "packageManager": "ms-python.python:pip"
+        }
+    ]
 }

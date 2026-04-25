@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "author": "Muhammad Al Aswad",
+  "author": "Sandesh Poudel",
   "editor": "wokwi",
   "parts": [
     {
@@ -24,7 +24,7 @@
       "id": "led1",
       "top": -73.2,
       "left": 250.6,
-      "attrs": { "color": "yellow" }
+      "attrs": { "color": "green" }
     },
     {
       "type": "wokwi-resistor",
@@ -62,9 +62,8 @@
       "id": "led2",
       "top": -80.4,
       "left": 368.6,
-      "attrs": { "color": "yellow" }
+      "attrs": { "color": "red" }
     },
-    { "type": "wokwi-ky-040", "id": "encoder1", "top": 126.5, "left": -279.2, "attrs": {} },
     {
       "type": "wokwi-pushbutton",
       "id": "btn1",
@@ -73,46 +72,11 @@
       "attrs": { "color": "green", "bounce": "0" }
     },
     {
-      "type": "wokwi-pushbutton",
-      "id": "btn2",
-      "top": -51.4,
-      "left": -153.6,
-      "attrs": { "color": "green", "bounce": "0" }
-    },
-    {
-      "type": "wokwi-pushbutton",
-      "id": "btn3",
-      "top": 15.8,
-      "left": -172.8,
-      "attrs": { "color": "green", "bounce": "0" }
-    },
-    {
-      "type": "wokwi-text",
-      "id": "text1",
-      "top": 28.8,
-      "left": -259.2,
-      "attrs": { "text": "SW0 (GP9)" }
-    },
-    {
-      "type": "wokwi-text",
-      "id": "text2",
-      "top": -48,
-      "left": -259.2,
-      "attrs": { "text": "SW1 (GP8)" }
-    },
-    {
       "type": "wokwi-text",
       "id": "text3",
       "top": -124.8,
       "left": -240,
       "attrs": { "text": "SW2 (GP7)" }
-    },
-    {
-      "type": "wokwi-text",
-      "id": "text4",
-      "top": 201.6,
-      "left": -336,
-      "attrs": { "text": "ROTA (GP10)\nROTB (GP11)\nROT_Push (GP12) Act. Low\n" }
     },
     {
       "type": "wokwi-text",
@@ -142,14 +106,21 @@
       "left": -163.2,
       "attrs": { "text": "SDA(GP14)\nSCL(GP15)\nI2C_1" }
     },
-    { "type": "wokwi-dht22", "id": "dht1", "top": -201.3, "left": 138.6, "attrs": {} },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": -201.3,
+      "left": 138.6,
+      "attrs": { "temperature": "40" }
+    },
     {
       "type": "wokwi-text",
       "id": "text9",
       "top": -124.8,
       "left": 57.6,
       "attrs": { "text": "DL(GP26)" }
-    }
+    },
+    { "type": "wokwi-potentiometer", "id": "pot1", "top": -250.9, "left": -9.8, "attrs": {} }
   ],
   "connections": [
     [ "oled1:CLK", "pico:GP15", "orange", [] ],
@@ -167,17 +138,8 @@
     [ "pico:GND.5", "led2:C", "black", [] ],
     [ "led2:C", "led3:C", "black", [ "v28.8", "h-57.6" ] ],
     [ "led1:C", "led3:C", "black", [ "v21.6", "h60.4" ] ],
-    [ "pico:GP12", "encoder1:SW", "green", [ "v0.94", "h-211.7" ] ],
-    [ "pico:GP11", "encoder1:DT", "green", [ "v0.9", "h-211.7" ] ],
-    [ "pico:GP10", "encoder1:CLK", "green", [ "v0.9", "h-211.7" ] ],
-    [ "pico:GND.4", "encoder1:GND", "black", [ "h-38.9", "v0.94", "h-172.8" ] ],
-    [ "oled1:VCC", "encoder1:VCC", "red", [ "h0.15", "v-154" ] ],
-    [ "pico:GP9", "btn3:2.r", "green", [] ],
-    [ "pico:GP8", "btn2:2.r", "green", [] ],
     [ "pico:GP7", "btn1:2.r", "green", [] ],
     [ "pico:GND.1", "btn1:1.r", "black", [ "h-86.9", "v-143.1" ] ],
-    [ "btn1:1.l", "btn2:1.l", "black", [] ],
-    [ "btn2:1.l", "btn3:1.l", "black", [] ],
     [ "oled1:GND", "pico:GND.4", "black", [ "v0" ] ],
     [ "dht1:SDA", "pico:GP26", "green", [ "v0" ] ],
     [ "dht1:VCC", "pico:3V3", "red", [ "h-9.6", "v133.5" ] ],
@@ -221,7 +183,10 @@
     [ "pico:3V3_EN", "bb1:8t.c", "", [ "$bb" ] ],
     [ "pico:GND.8", "bb1:7t.c", "", [ "$bb" ] ],
     [ "pico:VSYS", "bb1:6t.c", "", [ "$bb" ] ],
-    [ "pico:VBUS", "bb1:5t.c", "", [ "$bb" ] ]
+    [ "pico:VBUS", "bb1:5t.c", "", [ "$bb" ] ],
+    [ "pot1:GND", "pico:GND.1", "black", [ "v0" ] ],
+    [ "pot1:SIG", "pico:GP27", "green", [ "v0" ] ],
+    [ "pot1:VCC", "pico:3V3", "red", [ "v0" ] ]
   ],
   "dependencies": {}
 }

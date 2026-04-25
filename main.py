@@ -1,7 +1,62 @@
-import time
-from machine import ADC, Pin, I2C
+import sys
+import os
 
-time.sleep(0.1)
-print("Hello world")
-print(machine.freq())
-print("Running...")
+# Add lib/ folder to module search path
+sys.path.insert(0, os.getcwd() + "/lib")
+
+import time
+from machine import Pin
+from app.sensors import read_sensors
+from app.display import show_temp_humidity, show_light
+from app.status import evaluate
+
+# Button on GP7 toggles OLED between temp/humidity and light
+btn = Pin(7, Pin.IN, Pin.PULL_UP)
+display_mode = 0
+btn_prev = 1
+
+print("Smart Room Monitor starting...")
+
+SENSOR_INTERVAL = 5000
+last_read = 0
+data = {"temperature": None, "humidity": None, "light": 0}
+level = "unknown"
+
+while True:
+    # Poll button — detect falling edge (1 -> 0)
+    btn_now = btn.value()
+    if btn_prev == 1 and btn_now == 0:
+        display_mode = 1 - display_mode
+        # Re-read sensors and update LEDs immediately on press
+        data = read_sensors()
+        level, tips = evaluate(data)
+        last_read = time.ticks_ms()
+        print("View:", "Temp/Hum" if display_mode == 0 else "Light")
+    btn_prev = btn_now
+
+    # Read sensors every 5 seconds
+    now = time.ticks_ms()
+    if time.ticks_diff(now, last_read) >= SENSOR_INTERVAL:
+        data = read_sensors()
+        level, tips = evaluate(data)
+        print("--- Sensor Reading ---")
+        print("  Temp:     {:.1f} C".format(data["temperature"] or 0))
+        print("  Humidity: {:.1f} %".format(data["humidity"] or 0))
+        print("  Light:    {}%".format(data["light"]))
+        print("  Status:   {}".format(level.upper()))
+        if tips:
+            print("  Recommendations:")
+            for tip in tips:
+                print("    -> {}".format(tip))
+        else:
+            print("  All readings within comfortable range.")
+        print("")
+        last_read = now
+
+    # Update display
+    if display_mode == 0:
+        show_temp_humidity(data, level)
+    else:
+        show_light(data, level)
+
+    time.sleep_ms(100)
