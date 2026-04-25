@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "author": "Muhammad Al Aswad",
+  "author": "Sandesh Poudel",
   "editor": "wokwi",
   "parts": [
     {
@@ -142,14 +142,21 @@
       "left": -163.2,
       "attrs": { "text": "SDA(GP14)\nSCL(GP15)\nI2C_1" }
     },
-    { "type": "wokwi-dht22", "id": "dht1", "top": -201.3, "left": 138.6, "attrs": {} },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": -201.3,
+      "left": 138.6,
+      "attrs": { "temperature": "40" }
+    },
     {
       "type": "wokwi-text",
       "id": "text9",
       "top": -124.8,
       "left": 57.6,
       "attrs": { "text": "DL(GP26)" }
-    }
+    },
+    { "type": "wokwi-potentiometer", "id": "pot1", "top": -250.9, "left": -9.8, "attrs": {} }
   ],
   "connections": [
     [ "oled1:CLK", "pico:GP15", "orange", [] ],
@@ -221,7 +228,10 @@
     [ "pico:3V3_EN", "bb1:8t.c", "", [ "$bb" ] ],
     [ "pico:GND.8", "bb1:7t.c", "", [ "$bb" ] ],
     [ "pico:VSYS", "bb1:6t.c", "", [ "$bb" ] ],
-    [ "pico:VBUS", "bb1:5t.c", "", [ "$bb" ] ]
+    [ "pico:VBUS", "bb1:5t.c", "", [ "$bb" ] ],
+    [ "pot1:GND", "pico:GND.1", "black", [ "v0" ] ],
+    [ "pot1:SIG", "pico:GP27", "green", [ "v0" ] ],
+    [ "pot1:VCC", "pico:3V3", "red", [ "v0" ] ]
   ],
   "dependencies": {}
 }

@@ -17,13 +17,13 @@ A **Smart Room Environment Monitor** that reads temperature, humidity, and a sim
 | Component | Wokwi Part | GPIO Pins | Purpose |
 |---|---|---|---|
 | Raspberry Pi Pico W | `board-pi-pico-w` | — | Microcontroller with WiFi |
-| DHT22 Sensor | `wokwi-dht22` | GP26 | Temperature & humidity |
-| Potentiometer | `wokwi-slide-potentiometer` *(to add)* | GP27 (ADC1) | Simulates ambient light sensor |
+| DHT22 Sensor | `wokwi-dht22` | GP26 | Temperature & humidity (click to adjust in sim) |
+| Potentiometer (Knob) | `wokwi-potentiometer` *(to add)* | GP27 (ADC1) | Simulates ambient light sensor |
 | SSD1306 OLED | `board-ssd1306` | GP14 (SDA) / GP15 (SCL) | Local display of readings |
 | LED — Green | `wokwi-led` (existing D1) | GP22 | Status: Comfortable |
 | LED — Yellow | `wokwi-led` (existing D2) | GP21 | Status: Warning |
 | LED — Red | `wokwi-led` (existing D3) | GP20 | Status: Alert |
-| Push Button (SW2) | `wokwi-pushbutton` (existing) | GP7 | Toggle display mode |
+| Push Button (SW2) | `wokwi-pushbutton` (existing) | GP7 | Toggle OLED: Temp/Humidity ↔ Light |
 
 > **Note:** The potentiometer is the only new component to add. Everything else already exists in the current `diagram.json`.
 
@@ -156,7 +156,7 @@ Node-RED runs locally on the PC and subscribes to the same MQTT topics.
 11. Export flow as `node-red-flow.json` for reproducibility
 
 ### Phase 4 — Polish & Demo
-12. Add button (SW2) to toggle OLED display modes (readings / status / IP address)
+12. Add button (SW2) to toggle OLED between Temp/Humidity view and Light view
 13. Test full end-to-end: Wokwi → MQTT broker → Node-RED dashboard
 14. Record or screenshot the demo
 
