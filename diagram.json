@@ -24,7 +24,7 @@
       "id": "led1",
       "top": -73.2,
       "left": 250.6,
-      "attrs": { "color": "yellow" }
+      "attrs": { "color": "green" }
     },
     {
       "type": "wokwi-resistor",
@@ -62,7 +62,7 @@
       "id": "led2",
       "top": -80.4,
       "left": 368.6,
-      "attrs": { "color": "yellow" }
+      "attrs": { "color": "red" }
     },
     { "type": "wokwi-ky-040", "id": "encoder1", "top": 126.5, "left": -279.2, "attrs": {} },
     {

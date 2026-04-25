@@ -120,18 +120,22 @@ Node-RED runs locally on the PC and subscribes to the same MQTT topics.
 ## File Structure (Planned)
 
 ```
-├── main.py                 # Entry point: WiFi connect → sensor loop → MQTT publish
-├── config.py               # WiFi credentials, MQTT broker settings, thresholds
-├── sensors.py              # Read DHT22 and potentiometer, return dict
-├── display.py              # OLED rendering functions
-├── status.py               # Evaluate sensor data → comfort level + LED control
-├── mqtt_client.py          # MQTT connect, publish helper
-├── ssd1306.py              # OLED driver (existing)
-├── umqtt_simple.py         # MQTT library (existing)
-├── diagram.json            # Wokwi circuit (add potentiometer)
-├── wokwi.toml              # Wokwi config (existing)
-├── node-red-flow.json      # Exportable Node-RED flow for the dashboard
-└── README.md               # This file
+├── main.py                     # Entry point: WiFi connect → sensor loop → MQTT publish
+├── app/                        # Project modules
+│   ├── __init__.py
+│   ├── sensors.py              # Read DHT22 and potentiometer, return dict
+│   ├── display.py              # OLED rendering functions
+│   ├── status.py               # Evaluate sensor data → comfort level + LED control
+│   ├── config.py               # WiFi credentials, MQTT broker settings, thresholds
+│   └── mqtt_client.py          # MQTT connect, publish helper
+├── lib/                        # External libraries
+│   ├── dht.py                  # DHT sensor driver
+│   ├── ssd1306.py              # OLED display driver
+│   └── umqtt_simple.py         # MQTT client library
+├── diagram.json                # Wokwi circuit
+├── wokwi.toml                  # Wokwi config
+├── node-red-flow.json          # Exportable Node-RED flow for the dashboard
+└── README.md                   # This file
 ```
 
 ---
@@ -172,3 +176,6 @@ Node-RED runs locally on the PC and subscribes to the same MQTT topics.
 | `ssd1306.py` | OLED display driver (already in repo) |
 | Node-RED | Dashboard (local install via npm) |
 | HiveMQ public broker | Free MQTT broker (no signup needed) |
+
+## Running project in wokwi extension in vs code
+`` python -m mpremote connect port:rfc2217://localhost:4000 mount . exec "import main" ``
