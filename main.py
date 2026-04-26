@@ -9,15 +9,22 @@ from machine import Pin
 from app.sensors import read_sensors
 from app.display import show_temp_humidity, show_light
 from app.status import evaluate
+from app.config import SENSOR_INTERVAL
+from app.mqtt_client import connect_wifi, connect_mqtt, publish_sensor_data
+
+# sleep 0.1 seconds for the WiFi module to initialize
+time.sleep(0.1)
+
+# Connect WiFi and MQTT on boot
+print("Smart Room Monitor starting...")
+wlan = connect_wifi()
+mqtt = connect_mqtt() if wlan.isconnected() else None
 
 # Button on GP7 toggles OLED between temp/humidity and light
 btn = Pin(7, Pin.IN, Pin.PULL_UP)
 display_mode = 0
 btn_prev = 1
 
-print("Smart Room Monitor starting...")
-
-SENSOR_INTERVAL = 5000
 last_read = 0
 data = {"temperature": None, "humidity": None, "light": 0}
 level = "unknown"
@@ -27,7 +34,6 @@ while True:
     btn_now = btn.value()
     if btn_prev == 1 and btn_now == 0:
         display_mode = 1 - display_mode
-        # Re-read sensors and update LEDs immediately on press
         data = read_sensors()
         level, tips = evaluate(data)
         last_read = time.ticks_ms()
@@ -50,6 +56,11 @@ while True:
                 print("    -> {}".format(tip))
         else:
             print("  All readings within comfortable range.")
+
+        # Publish to MQTT
+        if mqtt:
+            publish_sensor_data(mqtt, data, level)
+            print("  MQTT: Published")
         print("")
         last_read = now
 
@@ -58,5 +69,7 @@ while True:
         show_temp_humidity(data, level)
     else:
         show_light(data, level)
+
+    time.sleep_ms(100)
 
     time.sleep_ms(100)
