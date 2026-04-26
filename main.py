@@ -59,8 +59,16 @@ while True:
 
         # Publish to MQTT
         if mqtt:
-            publish_sensor_data(mqtt, data, level)
-            print("  MQTT: Published")
+            try:
+                publish_sensor_data(mqtt, data, level)
+                print("  MQTT: Published")
+            except OSError as e:
+                print("  MQTT: Error -", e, "-> reconnecting...")
+                try:
+                    mqtt = connect_mqtt()
+                except Exception:
+                    print("  MQTT: Reconnect failed, will retry next cycle")
+                    mqtt = None
         print("")
         last_read = now
 
@@ -69,7 +77,5 @@ while True:
         show_temp_humidity(data, level)
     else:
         show_light(data, level)
-
-    time.sleep_ms(100)
 
     time.sleep_ms(100)

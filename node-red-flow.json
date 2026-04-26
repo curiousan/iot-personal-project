@@ -1,0 +1,588 @@
+[
+    {
+        "id": "flow_room_monitor",
+        "type": "tab",
+        "label": "Room Monitor",
+        "disabled": false,
+        "info": "Smart Room Environment Monitor Dashboard"
+    },
+    {
+        "id": "mqtt_broker_emqx_io",
+        "type": "mqtt-broker",
+        "name": "EMQX Public",
+        "broker": "broker.emqx.io",
+        "port": "1883",
+        "clientid": "nodered_dash_9b2d4c",
+        "autoConnect": true,
+        "usetls": false,
+        "keepalive": "60",
+        "cleansession": true
+    },
+    {
+        "id": "dashboard_tab",
+        "type": "ui_tab",
+        "name": "Room Monitor",
+        "icon": "dashboard",
+        "order": 1
+    },
+    {
+        "id": "group_temperature",
+        "type": "ui_group",
+        "name": "Temperature",
+        "tab": "dashboard_tab",
+        "order": 1,
+        "disp": true,
+        "width": "6"
+    },
+    {
+        "id": "group_humidity",
+        "type": "ui_group",
+        "name": "Humidity",
+        "tab": "dashboard_tab",
+        "order": 2,
+        "disp": true,
+        "width": "6"
+    },
+    {
+        "id": "group_light",
+        "type": "ui_group",
+        "name": "Light Level",
+        "tab": "dashboard_tab",
+        "order": 3,
+        "disp": true,
+        "width": "6"
+    },
+    {
+        "id": "group_status",
+        "type": "ui_group",
+        "name": "Room Status",
+        "tab": "dashboard_tab",
+        "order": 4,
+        "disp": true,
+        "width": "6"
+    },
+    {
+        "id": "group_history",
+        "type": "ui_group",
+        "name": "History (5 min)",
+        "tab": "dashboard_tab",
+        "order": 5,
+        "disp": true,
+        "width": "12"
+    },
+    {
+        "id": "9897651e3b99da0d",
+        "type": "ui_base",
+        "theme": {
+            "name": "theme-light",
+            "lightTheme": {
+                "default": "#0094CE",
+                "baseColor": "#0094CE",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": true,
+                "reset": false
+            },
+            "darkTheme": {
+                "default": "#097479",
+                "baseColor": "#097479",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": false
+            },
+            "customTheme": {
+                "name": "Untitled Theme 1",
+                "default": "#4B7930",
+                "baseColor": "#4B7930",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+            },
+            "themeState": {
+                "base-color": {
+                    "default": "#0094CE",
+                    "value": "#0094CE",
+                    "edited": false
+                },
+                "page-titlebar-backgroundColor": {
+                    "value": "#0094CE",
+                    "edited": false
+                },
+                "page-backgroundColor": {
+                    "value": "#fafafa",
+                    "edited": false
+                },
+                "page-sidebar-backgroundColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "group-textColor": {
+                    "value": "#1bbfff",
+                    "edited": false
+                },
+                "group-borderColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "group-backgroundColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "widget-textColor": {
+                    "value": "#111111",
+                    "edited": false
+                },
+                "widget-backgroundColor": {
+                    "value": "#0094ce",
+                    "edited": false
+                },
+                "widget-borderColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "base-font": {
+                    "value": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+                }
+            },
+            "angularTheme": {
+                "primary": "indigo",
+                "accents": "blue",
+                "warn": "red",
+                "background": "grey",
+                "palette": "light"
+            }
+        },
+        "site": {
+            "name": "Node-RED Dashboard",
+            "hideToolbar": "false",
+            "allowSwipe": "false",
+            "lockMenu": "false",
+            "allowTempTheme": "true",
+            "dateFormat": "DD/MM/YYYY",
+            "sizes": {
+                "sx": 48,
+                "sy": 48,
+                "gx": 6,
+                "gy": 6,
+                "cx": 6,
+                "cy": 6,
+                "px": 0,
+                "py": 0
+            }
+        }
+    },
+    {
+        "id": "be1aa61035319cf0",
+        "type": "ui_group",
+        "name": "Gauge",
+        "tab": "dashboard_tab",
+        "order": 8,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "ab2d664aead5c8f5",
+        "type": "ui_group",
+        "name": "Default",
+        "tab": "dashboard_tab",
+        "order": 7,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "a25c9d33f5cc600d",
+        "type": "ui_group",
+        "name": "Default",
+        "tab": "dashboard_tab",
+        "order": 6,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "mqtt_in_temp",
+        "type": "mqtt in",
+        "z": "flow_room_monitor",
+        "name": "room/temperature",
+        "topic": "sandy_room/temperature",
+        "qos": "0",
+        "datatype": "json",
+        "broker": "mqtt_broker_hivemq",
+        "inputs": 0,
+        "x": 130,
+        "y": 80,
+        "wires": [
+            [
+                "parse_temp"
+            ]
+        ]
+    },
+    {
+        "id": "parse_temp",
+        "type": "function",
+        "z": "flow_room_monitor",
+        "name": "Extract °C",
+        "func": "msg.payload = msg.payload.value;\nreturn msg;",
+        "outputs": 1,
+        "x": 330,
+        "y": 80,
+        "wires": [
+            [
+                "gauge_temp",
+                "chart_history_temp"
+            ]
+        ]
+    },
+    {
+        "id": "gauge_temp",
+        "type": "ui_gauge",
+        "z": "flow_room_monitor",
+        "name": "Temperature",
+        "group": "be1aa61035319cf0",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "Temperature",
+        "label": "°C",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "50",
+        "colors": [
+            "#0000ff",
+            "#00b500",
+            "#ca3838"
+        ],
+        "seg1": "18",
+        "seg2": "30",
+        "diff": false,
+        "className": "",
+        "x": 540,
+        "y": 60,
+        "wires": []
+    },
+    {
+        "id": "mqtt_in_hum",
+        "type": "mqtt in",
+        "z": "flow_room_monitor",
+        "name": "room/humidity",
+        "topic": "sandy_room/humidity",
+        "qos": "0",
+        "datatype": "json",
+        "broker": "mqtt_broker_hivemq",
+        "inputs": 0,
+        "x": 130,
+        "y": 180,
+        "wires": [
+            [
+                "parse_hum"
+            ]
+        ]
+    },
+    {
+        "id": "parse_hum",
+        "type": "function",
+        "z": "flow_room_monitor",
+        "name": "Extract %",
+        "func": "msg.payload = msg.payload.value;\nreturn msg;",
+        "outputs": 1,
+        "x": 330,
+        "y": 180,
+        "wires": [
+            [
+                "gauge_hum",
+                "chart_history_hum"
+            ]
+        ]
+    },
+    {
+        "id": "gauge_hum",
+        "type": "ui_gauge",
+        "z": "flow_room_monitor",
+        "name": "Humidity",
+        "group": "be1aa61035319cf0",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "Humidity",
+        "label": "%",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "100",
+        "colors": [
+            "#ca3838",
+            "#00b500",
+            "#0000ff"
+        ],
+        "seg1": "30",
+        "seg2": "60",
+        "diff": false,
+        "className": "",
+        "x": 540,
+        "y": 160,
+        "wires": []
+    },
+    {
+        "id": "mqtt_in_light",
+        "type": "mqtt in",
+        "z": "flow_room_monitor",
+        "name": "room/light",
+        "topic": "sandy_room/light",
+        "qos": "0",
+        "datatype": "json",
+        "broker": "mqtt_broker_hivemq",
+        "inputs": 0,
+        "x": 130,
+        "y": 280,
+        "wires": [
+            [
+                "parse_light"
+            ]
+        ]
+    },
+    {
+        "id": "parse_light",
+        "type": "function",
+        "z": "flow_room_monitor",
+        "name": "Extract light",
+        "func": "msg.payload = msg.payload.value;\nreturn msg;",
+        "outputs": 1,
+        "x": 330,
+        "y": 280,
+        "wires": [
+            [
+                "chart_light",
+                "c2de8b84931a868c"
+            ]
+        ]
+    },
+    {
+        "id": "chart_light",
+        "type": "ui_chart",
+        "z": "flow_room_monitor",
+        "name": "Light Level",
+        "group": "group_history",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "label": "Light Level (%)",
+        "chartType": "line",
+        "legend": "false",
+        "xformat": "HH:mm:ss",
+        "interpolate": "linear",
+        "nodata": "Waiting for data...",
+        "dot": false,
+        "ymin": "0",
+        "ymax": "100",
+        "removeOlder": "5",
+        "removeOlderPoints": "",
+        "removeOlderUnit": "60",
+        "cutout": 0,
+        "useOneColor": false,
+        "useUTC": false,
+        "colors": [
+            "#ffcc00",
+            "#aec7e8",
+            "#ff7f0e",
+            "#000000",
+            "#000000",
+            "#000000",
+            "#000000",
+            "#000000",
+            "#000000"
+        ],
+        "outputs": 1,
+        "useDifferentColor": false,
+        "className": "",
+        "x": 530,
+        "y": 300,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "mqtt_in_status",
+        "type": "mqtt in",
+        "z": "flow_room_monitor",
+        "name": "room/status",
+        "topic": "sandy_room/status",
+        "qos": "0",
+        "datatype": "json",
+        "broker": "mqtt_broker_hivemq",
+        "inputs": 0,
+        "x": 130,
+        "y": 380,
+        "wires": [
+            [
+                "parse_status"
+            ]
+        ]
+    },
+    {
+        "id": "parse_status",
+        "type": "function",
+        "z": "flow_room_monitor",
+        "name": "Format status",
+        "func": "var level = msg.payload.level.toUpperCase();\nvar colors = {\n    \"COMFORTABLE\": \"green\",\n    \"WARNING\": \"orange\",\n    \"ALERT\": \"red\"\n};\nmsg.payload = level.toUpperCase();\nmsg.color = colors[level] || \"grey\";\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 320,
+        "y": 380,
+        "wires": [
+            [
+                "9406aa68755afaa5"
+            ]
+        ]
+    },
+    {
+        "id": "chart_history_temp",
+        "type": "ui_chart",
+        "z": "flow_room_monitor",
+        "name": "Temp History",
+        "group": "group_history",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "label": "Temperature & Humidity (5 min)",
+        "chartType": "line",
+        "legend": "true",
+        "xformat": "HH:mm:ss",
+        "interpolate": "linear",
+        "nodata": "Waiting for data...",
+        "dot": false,
+        "ymin": "0",
+        "ymax": "100",
+        "removeOlder": "5",
+        "removeOlderPoints": "",
+        "removeOlderUnit": "60",
+        "cutout": 0,
+        "useOneColor": false,
+        "useUTC": false,
+        "colors": [
+            "#ff6384",
+            "#36a2eb",
+            "#ff9f40",
+            "#000000",
+            "#000000",
+            "#000000",
+            "#000000",
+            "#000000",
+            "#000000"
+        ],
+        "outputs": 1,
+        "useDifferentColor": false,
+        "className": "",
+        "x": 540,
+        "y": 100,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "chart_history_hum",
+        "type": "ui_chart",
+        "z": "flow_room_monitor",
+        "name": "Humidity History",
+        "group": "group_history",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "label": "Temperature & Humidity (5 min)",
+        "chartType": "line",
+        "legend": "true",
+        "xformat": "HH:mm:ss",
+        "interpolate": "linear",
+        "nodata": "",
+        "dot": false,
+        "ymin": "0",
+        "ymax": "100",
+        "removeOlder": "5",
+        "removeOlderPoints": "",
+        "removeOlderUnit": "60",
+        "cutout": 0,
+        "useOneColor": false,
+        "useUTC": false,
+        "colors": [
+            "#36a2eb",
+            "#ff6384",
+            "#ff9f40",
+            "#000000",
+            "#000000",
+            "#000000",
+            "#000000",
+            "#000000",
+            "#000000"
+        ],
+        "outputs": 1,
+        "useDifferentColor": false,
+        "className": "",
+        "x": 540,
+        "y": 200,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "c2de8b84931a868c",
+        "type": "ui_gauge",
+        "z": "flow_room_monitor",
+        "name": "Light Level",
+        "group": "be1aa61035319cf0",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "Light Level",
+        "label": "%",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "100",
+        "colors": [
+            "#ca3838",
+            "#00b500",
+            "#ca3838"
+        ],
+        "seg1": "30",
+        "seg2": "70",
+        "diff": false,
+        "className": "",
+        "x": 530,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "9406aa68755afaa5",
+        "type": "ui_template",
+        "z": "flow_room_monitor",
+        "group": "group_status",
+        "name": "Room Status",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "format": "<div style=\"display: flex;justify-content: center;align-items: center\">\n<span style=\"font-size:24px; font-weight:bold; color:{{msg.color}}\">{{msg.payload}}</span>\n</div>\n",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 550,
+        "y": 380,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "3f46aea1298e8ca1",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6"
+        }
+    }
+]
