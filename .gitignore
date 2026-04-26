@@ -219,3 +219,6 @@ __marimo__/
 # Github Agent
 .github/agents/
 
+# Pico configuration files
+config.py
+
