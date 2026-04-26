@@ -35,21 +35,20 @@ def connect_wifi():
 
 def connect_mqtt():
     print("MQTT: Connecting to {}:{}...".format(MQTT_BROKER, MQTT_PORT))
-    client = MQTTClient(MQTT_CLIENT_ID, MQTT_BROKER, port=MQTT_PORT)
-    client.connect(timeout=10)
+    client = MQTTClient(MQTT_CLIENT_ID, MQTT_BROKER, port=MQTT_PORT,
+                        keepalive=60)
+    client.connect(timeout=30)
     print("MQTT: Connected")
     return client
 
 
 def publish_sensor_data(client, data, level):
-    try:
-        client.publish(TOPIC_TEMPERATURE,
-                       json.dumps({"value": data["temperature"], "unit": "C"}))
-        client.publish(TOPIC_HUMIDITY,
-                       json.dumps({"value": data["humidity"], "unit": "%"}))
-        client.publish(TOPIC_LIGHT,
-                       json.dumps({"value": data["light"], "unit": "%"}))
-        client.publish(TOPIC_STATUS,
-                       json.dumps({"level": level}))
-    except OSError as e:
-        print("MQTT: Publish failed -", e)
+    client.ping()  # keep connection alive
+    client.publish(TOPIC_TEMPERATURE,
+                   json.dumps({"value": data["temperature"], "unit": "C"}))
+    client.publish(TOPIC_HUMIDITY,
+                   json.dumps({"value": data["humidity"], "unit": "%"}))
+    client.publish(TOPIC_LIGHT,
+                   json.dumps({"value": data["light"], "unit": "%"}))
+    client.publish(TOPIC_STATUS,
+                   json.dumps({"level": level}))

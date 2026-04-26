@@ -3,9 +3,9 @@ WIFI_SSID = "Wokwi-GUEST"
 WIFI_PASSWORD = ""
 
 # MQTT broker settings
-MQTT_BROKER = "broker.hivemq.com"
+MQTT_BROKER = "broker.emqx.io"
 MQTT_PORT = 1883
-MQTT_CLIENT_ID = "pico-room-monitor"
+MQTT_CLIENT_ID = "pico_rm_a7f3e1"
 
 # MQTT topics
 TOPIC_TEMPERATURE = "sandy_room/temperature"

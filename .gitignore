@@ -220,5 +220,4 @@ __marimo__/
 .github/agents/
 
 # Pico configuration files, required in wokwi for directly running the project
-# config.py
-
+config.py
